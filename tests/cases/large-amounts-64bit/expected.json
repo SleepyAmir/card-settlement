@@ -1,0 +1,62 @@
+{
+  "accounts": [
+    {
+      "accountId": "L-1",
+      "openingBalance": 500000000,
+      "balance": 380000000,
+      "feesPaid": 20000000
+    },
+    {
+      "accountId": "L-2",
+      "openingBalance": 50000000,
+      "balance": 0,
+      "feesPaid": 5000000
+    }
+  ],
+  "applied": [
+    {
+      "txId": "LB-1",
+      "type": "purchase",
+      "amount": 100000000,
+      "fee": 10000000
+    },
+    {
+      "txId": "LB-2",
+      "type": "purchase",
+      "amount": 100000000,
+      "fee": 10000000
+    },
+    {
+      "txId": "LT-1",
+      "type": "topup",
+      "amount": 5000000,
+      "fee": 0
+    },
+    {
+      "txId": "LB-4",
+      "type": "purchase",
+      "amount": 50000000,
+      "fee": 5000000
+    },
+    {
+      "txId": "LR-1",
+      "type": "refund",
+      "amount": 100000000,
+      "fee": 0
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "LB-3",
+      "reason": "insufficient_funds"
+    }
+  ],
+  "fees": {
+    "collected": 25000000
+  },
+  "totals": {
+    "topup": 5000000,
+    "purchase": 250000000,
+    "refund": 100000000
+  }
+}

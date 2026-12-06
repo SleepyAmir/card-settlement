@@ -15,7 +15,8 @@ public enum RejectionReason {
     INVALID_AMOUNT("invalid_amount", "مبلغ نامعتبر"),
     INSUFFICIENT_FUNDS("insufficient_funds", "موجودی ناکافی"),
     UNKNOWN_ORIGINAL("unknown_original", "خرید مرجع نامعتبر"),
-    REFUND_EXCEEDS("refund_exceeds", "بیشتر از مانده خرید");
+    REFUND_EXCEEDS("refund_exceeds", "بیشتر از مانده خرید"),
+    OUT_OF_WINDOW("out_of_window", "خارج از مهلت");
 
     private final String code;
     private final String persianLabel;
