@@ -1,0 +1,33 @@
+{
+  "accounts": [
+    {
+      "accountId": "N-1",
+      "openingBalance": 20000,
+      "balance": 20000,
+      "feesPaid": 0
+    }
+  ],
+  "applied": [
+    {
+      "txId": "NW-1",
+      "type": "purchase",
+      "amount": 10000,
+      "fee": 0
+    },
+    {
+      "txId": "NW-2",
+      "type": "refund",
+      "amount": 10000,
+      "fee": 0
+    }
+  ],
+  "rejected": [],
+  "fees": {
+    "collected": 0
+  },
+  "totals": {
+    "topup": 0,
+    "purchase": 10000,
+    "refund": 10000
+  }
+}

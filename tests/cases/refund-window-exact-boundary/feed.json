@@ -1,0 +1,16 @@
+{
+  "feeBps": 0,
+  "feeRounding": 100,
+  "refundWindowDays": 10,
+  "accounts": [
+    { "accountId": "W-1", "openingBalance": 100000 },
+    { "accountId": "W-2", "openingBalance": 0 }
+  ],
+  "txs": [
+    { "txId": "WB-1", "type": "purchase", "accountId": "W-1", "amount": 10000, "at": "2026-07-01T10:00:00+03:30" },
+    { "txId": "WB-2", "type": "refund", "accountId": "W-1", "amount": 4000, "originalTxId": "WB-1", "at": "2026-07-11T06:30:00Z" },
+    { "txId": "WB-3", "type": "refund", "accountId": "W-1", "amount": 1000, "originalTxId": "WB-1", "at": "2026-07-11T10:00:01+03:30" },
+    { "txId": "WB-4", "type": "refund", "accountId": "W-1", "amount": 3000, "originalTxId": "WB-1", "at": "2026-07-11T10:00:00+03:30" },
+    { "txId": "WB-5", "type": "refund", "accountId": "W-1", "amount": 2000, "originalTxId": "WB-1", "at": "2026-07-21T06:30:00Z" }
+  ]
+}

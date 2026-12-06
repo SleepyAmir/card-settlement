@@ -1,0 +1,11 @@
+{
+  "feeBps": 0,
+  "feeRounding": 100,
+  "accounts": [
+    { "accountId": "N-1", "openingBalance": 20000 }
+  ],
+  "txs": [
+    { "txId": "NW-1", "type": "purchase", "accountId": "N-1", "amount": 10000, "at": "2026-01-01T10:00:00Z" },
+    { "txId": "NW-2", "type": "refund", "accountId": "N-1", "amount": 10000, "originalTxId": "NW-1", "at": "2026-07-20T10:00:00Z" }
+  ]
+}
