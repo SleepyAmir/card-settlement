@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: card-settlement
+  main:
+    web-application-type: none
+    banner-mode: off
+  jmx:
+    enabled: false
+
+logging:
+  level:
+    root: OFF
