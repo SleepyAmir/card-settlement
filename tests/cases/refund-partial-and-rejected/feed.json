@@ -1,0 +1,18 @@
+{
+  "feeBps": 100,
+  "feeRounding": 100,
+  "accounts": [
+    { "accountId": "RF-1", "openingBalance": 100000 },
+    { "accountId": "RF-2", "openingBalance": 0 }
+  ],
+  "txs": [
+    { "txId": "P-1", "type": "purchase", "accountId": "RF-1", "amount": 50000, "at": "2026-05-01T09:00:00Z" },
+    { "txId": "T-1", "type": "topup", "accountId": "RF-2", "amount": 20200, "at": "2026-05-01T09:30:00Z" },
+    { "txId": "P-2", "type": "purchase", "accountId": "RF-2", "amount": 20000, "at": "2026-05-01T10:00:00Z" },
+    { "txId": "R-1", "type": "refund", "accountId": "RF-1", "amount": 20000, "originalTxId": "P-1", "at": "2026-05-01T11:00:00Z" },
+    { "txId": "R-2", "type": "refund", "accountId": "RF-1", "amount": 31000, "originalTxId": "P-1", "at": "2026-05-01T12:00:00Z" },
+    { "txId": "R-3", "type": "refund", "accountId": "RF-1", "amount": 30000, "originalTxId": "P-1", "at": "2026-05-01T13:00:00Z" },
+    { "txId": "R-4", "type": "refund", "accountId": "RF-1", "amount": 1, "originalTxId": "P-1", "at": "2026-05-01T14:00:00Z" },
+    { "txId": "R-5", "type": "refund", "accountId": "RF-1", "amount": 50000, "originalTxId": "P-1", "at": "2026-05-01T15:00:00Z" }
+  ]
+}

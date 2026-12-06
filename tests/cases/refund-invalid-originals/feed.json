@@ -1,0 +1,26 @@
+{
+  "feeBps": 0,
+  "feeRounding": 100,
+  "accounts": [
+    { "accountId": "RO-1", "openingBalance": 10000 },
+    { "accountId": "RO-2", "openingBalance": 10000 }
+  ],
+  "txs": [
+    { "txId": "RT-1", "type": "topup", "accountId": "RO-1", "amount": 5000, "at": "2026-06-01T09:00:00Z" },
+    { "txId": "RP-1", "type": "purchase", "accountId": "RO-1", "amount": 3000, "at": "2026-06-01T09:10:00Z" },
+    { "txId": "RP-2", "type": "purchase", "accountId": "RO-2", "amount": 100000, "at": "2026-06-01T09:20:00Z" },
+    { "txId": "RR-1", "type": "refund", "accountId": "RO-1", "amount": 1000, "originalTxId": "RP-1", "at": "2026-06-01T10:00:00Z" },
+    { "txId": "RR-2", "type": "refund", "accountId": "RO-1", "amount": 1000, "originalTxId": "RR-1", "at": "2026-06-01T10:10:00Z" },
+    { "txId": "RR-3", "type": "refund", "accountId": "RO-1", "amount": 1000, "originalTxId": "RT-1", "at": "2026-06-01T10:20:00Z" },
+    { "txId": "RR-4", "type": "refund", "accountId": "RO-1", "amount": 1000, "originalTxId": "RP-2", "at": "2026-06-01T10:30:00Z" },
+    { "txId": "RR-5", "type": "refund", "accountId": "RO-1", "amount": 1000, "at": "2026-06-01T10:40:00Z" },
+    { "txId": "RR-6", "type": "refund", "accountId": "RO-1", "amount": 1000, "originalTxId": "NOPE", "at": "2026-06-01T10:50:00Z" },
+    { "txId": "RR-7", "type": "refund", "accountId": "RO-2", "amount": 1000, "originalTxId": "RP-1", "at": "2026-06-01T11:00:00Z" },
+    { "txId": "RP-3", "type": "purchase", "accountId": "RO-2", "amount": 2000, "at": "2026-06-01T11:10:00Z" },
+    { "txId": "RR-8", "type": "refund", "accountId": "RO-1", "amount": 1000, "originalTxId": "RP-3", "at": "2026-06-01T11:20:00Z" },
+    { "txId": "RR-9", "type": "refund", "accountId": "RO-2", "amount": 2000, "originalTxId": "RP-3", "at": "2026-06-01T11:30:00Z" },
+    { "txId": "RR-10", "type": "refund", "accountId": "RO-2", "amount": 2000, "originalTxId": "RP-3", "at": "2026-06-01T11:40:00Z" },
+    { "txId": "RR-11", "type": "refund", "accountId": "RO-1", "amount": 500, "originalTxId": "RP-4", "at": "2026-06-01T11:50:00Z" },
+    { "txId": "RP-4", "type": "purchase", "accountId": "RO-1", "amount": 1000, "at": "2026-06-01T12:00:00Z" }
+  ]
+}

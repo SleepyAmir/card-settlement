@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش تسویه کارت</title>
+<style>
+  :root {
+    --bg: #f2f4fa;
+    --card: #ffffff;
+    --ink: #1b2333;
+    --muted: #68718a;
+    --line: #e0e5f0;
+    --accent: #2b56c8;
+    --green: #15805e;
+    --red: #b02a37;
+    --amber: #8a5b00;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Tahoma, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  header.page {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+  }
+  header.page h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  header.page p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px 22px;
+    margin-bottom: 18px;
+  }
+  section h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: var(--accent);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: #fbfcff;
+  }
+  .card .card-label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .card .card-value {
+    display: block;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  .empty-state {
+    display: block;
+    width: 100%;
+    padding: 26px 18px;
+    margin-bottom: 18px;
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 17px;
+    text-align: center;
+  }
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.grid th,
+  table.grid td {
+    border-bottom: 1px solid var(--line);
+    padding: 9px 10px;
+    text-align: right;
+    vertical-align: middle;
+  }
+  table.grid th {
+    color: var(--muted);
+    font-weight: bold;
+    font-size: 13px;
+    background: #f7f9fe;
+  }
+  table.grid tbody tr:last-child td {
+    border-bottom: none;
+  }
+  td.num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  td.up {
+    color: var(--green);
+  }
+  td.down {
+    color: var(--red);
+  }
+  .mono {
+    font-family: "Courier New", Tahoma, monospace;
+    letter-spacing: 0.4px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    border: 1px solid #f0d9c8;
+    background: #fff6ee;
+    color: var(--amber);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+  .badge b {
+    margin-right: 6px;
+  }
+  .reason {
+    color: var(--red);
+  }
+  p.note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer.page {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="page">
+    <h1>گزارش تسویه کارت</h1>
+    <p>این گزارش به‌صورت کامل روی همین رایانه ساخته شده است و به اینترنت نیازی ندارد.</p>
+    <p>تعداد تراکنش‌های پردازش‌شده: <span th:text="${txCountText}">۰</span>
+       (اعمال‌شده: <span th:text="${appliedCountText}">۰</span>،
+        ردشده: <span th:text="${rejectedCountText}">۰</span>)</p>
+  </header>
+
+  <div class="empty-state" data-k="empty" th:if="${txsEmpty}">داده‌ای نیست</div>
+
+  <section class="summary">
+    <h2>خلاصه</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="card-label">کارمزد جمع‌آوری‌شده</span>
+        <span class="card-value" data-k="fees.collected" th:attr="data-v=${feesCollected}"
+              th:text="${feesCollectedText}">۰</span>
+      </div>
+      <div class="card">
+        <span class="card-label">جمع شارژها</span>
+        <span class="card-value" data-k="totals.topup" th:attr="data-v=${topupTotal}"
+              th:text="${topupTotalText}">۰</span>
+      </div>
+      <div class="card">
+        <span class="card-label">جمع خریدها</span>
+        <span class="card-value" data-k="totals.purchase" th:attr="data-v=${purchaseTotal}"
+              th:text="${purchaseTotalText}">۰</span>
+      </div>
+      <div class="card">
+        <span class="card-label">جمع بازپرداخت‌ها</span>
+        <span class="card-value" data-k="totals.refund" th:attr="data-v=${refundTotal}"
+              th:text="${refundTotalText}">۰</span>
+      </div>
+      <div class="card">
+        <span class="card-label">تراکنش‌های ردشده</span>
+        <span class="card-value" data-k="rejected.count" th:attr="data-v=${rejectedCount}"
+              th:text="${rejectedCountText}">۰</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="accounts">
+    <h2>حساب‌ها</h2>
+    <table class="grid">
+      <thead>
+      <tr>
+        <th>شناسه حساب</th>
+        <th>موجودی اولیه</th>
+        <th>تغییر خالص</th>
+        <th>موجودی نهایی</th>
+        <th>کارمزد پرداخت‌شده</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="acc : ${accounts}" th:attr="data-account=${acc.accountId}">
+        <td class="mono" th:text="${acc.accountId}">—</td>
+        <td class="num" th:text="${acc.openingBalanceText}">۰</td>
+        <td class="num" th:classappend="${acc.positiveChange} ? 'up' : 'down'"
+            th:text="${acc.netChangeText}">۰</td>
+        <td class="num" th:text="${acc.balanceText}">۰</td>
+        <td class="num" th:text="${acc.feesPaidText}">۰</td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="applied">
+    <h2>تراکنش‌های اعمال‌شده</h2>
+    <table class="grid" th:if="${applied.size() > 0}">
+      <thead>
+      <tr>
+        <th>شناسه تراکنش</th>
+        <th>نوع</th>
+        <th>مبلغ</th>
+        <th>کارمزد</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="row : ${applied}">
+        <td class="mono" th:text="${row.txId}">—</td>
+        <td th:text="${row.typeLabel}">—</td>
+        <td class="num" th:text="${row.amountText}">۰</td>
+        <td class="num" th:text="${row.feeText}">۰</td>
+      </tr>
+      </tbody>
+    </table>
+    <p class="note" th:if="${applied.size() == 0}">هیچ تراکنشی اعمال نشد.</p>
+  </section>
+
+  <section class="rejected">
+    <h2>تراکنش‌های ردشده</h2>
+    <div class="badges" th:if="${reasonBadges.size() > 0}">
+      <span class="badge" th:each="badge : ${reasonBadges}"
+            th:attr="data-k=${'reason.' + badge.code}, data-v=${badge.count}">
+        <span th:text="${badge.label}">—</span>
+        <b th:text="${badge.countText}">۰</b>
+      </span>
+    </div>
+    <table class="grid" th:if="${rejected.size() > 0}">
+      <thead>
+      <tr>
+        <th>شناسه تراکنش</th>
+        <th>دلیل رد شدن</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="row : ${rejected}">
+        <td class="mono" th:text="${row.txId}">—</td>
+        <td class="reason" th:text="${row.reasonLabel}">—</td>
+      </tr>
+      </tbody>
+    </table>
+    <p class="note" th:if="${rejected.size() == 0}">هیچ تراکنشی رد نشد.</p>
+  </section>
+
+  <footer class="page">
+    ساخته‌شده توسط ابزار تسویه کارت — بدون هیچ منبع بیرونی
+  </footer>
+
+</div>
+</body>
+</html>
