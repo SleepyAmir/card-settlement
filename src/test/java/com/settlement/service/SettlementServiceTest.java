@@ -1,6 +1,7 @@
 package com.settlement.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -251,6 +252,94 @@ class SettlementServiceTest {
         assertEquals(0L, balanceOf(result, "F-1"));
     }
 
+    // --- phase 2: the optional refund window ---------------------------------
+
+    @Test
+    @DisplayName("a refund exactly on the window boundary is allowed, even across offsets")
+    void allowsRefundExactlyOnWindowBoundary() {
+        // purchase at 06:30Z, refund 10 * 86400 seconds later but written with another offset
+        SettlementResultDto result = settle(feedWithWindow(10,
+                accounts(account("ACC-1", 100_000L)),
+                tx("WB-1", "purchase", "ACC-1", 10_000L, at("2026-07-01T10:00:00+03:30"), null),
+                tx("WB-2", "refund", "ACC-1", 4_000L, at("2026-07-11T06:30:00Z"), "WB-1")));
+
+        assertEquals(List.of("WB-1", "WB-2"), appliedIds(result));
+        assertEquals(List.of(), rejectedIds(result));
+        assertEquals(94_000L, balanceOf(result, "ACC-1"));
+        assertEquals(4_000L, result.totals().refund());
+    }
+
+    @Test
+    @DisplayName("one second past the window is rejected as out_of_window")
+    void rejectsRefundOneSecondPastWindow() {
+        SettlementResultDto result = settle(feedWithWindow(10,
+                accounts(account("ACC-1", 100_000L)),
+                tx("WB-1", "purchase", "ACC-1", 10_000L, at("2026-07-01T10:00:00+03:30"), null),
+                tx("WB-2", "refund", "ACC-1", 4_000L, at("2026-07-11T10:00:01+03:30"), "WB-1")));
+
+        assertEquals(List.of("WB-1"), appliedIds(result));
+        assertEquals(List.of("WB-2"), rejectedIds(result));
+        assertEquals(List.of("out_of_window"), rejectedReasons(result));
+        assertEquals(90_000L, balanceOf(result, "ACC-1"));
+        assertEquals(0L, result.totals().refund());
+    }
+
+    @Test
+    @DisplayName("a refund that is late and too large is reported as out_of_window")
+    void prefersOutOfWindowOverRefundExceeds() {
+        SettlementResultDto result = settle(feedWithWindow(7,
+                accounts(account("ACC-1", 100_000L)),
+                tx("PW-1", "purchase", "ACC-1", 50_000L, at("2026-08-01T09:00:00Z"), null),
+                tx("PW-2", "refund", "ACC-1", 80_000L, at("2026-08-20T09:00:00Z"), "PW-1")));
+
+        assertEquals(List.of("PW-1"), appliedIds(result));
+        assertEquals(List.of("PW-2"), rejectedIds(result));
+        assertEquals(List.of("out_of_window"), rejectedReasons(result));
+        assertEquals(50_000L, balanceOf(result, "ACC-1"));
+        assertEquals(0L, result.totals().refund());
+    }
+
+    @Test
+    @DisplayName("a late refund leaves balance, totals and the refundable remainder untouched")
+    void lateRefundLeavesStateUntouched() {
+        SettlementResultDto result = settle(feedWithWindow(7,
+                accounts(account("ACC-1", 100_000L)),
+                tx("LW-1", "purchase", "ACC-1", 50_000L, at("2026-08-01T09:00:00Z"), null),
+                tx("LW-2", "refund", "ACC-1", 20_000L, at("2026-08-08T09:00:01Z"), "LW-1"),
+                tx("LW-3", "refund", "ACC-1", 50_000L, at("2026-08-09T09:00:00Z"), "LW-1")));
+
+        assertEquals(List.of("LW-1"), appliedIds(result));
+        assertEquals(List.of("out_of_window", "out_of_window"), rejectedReasons(result));
+        assertEquals(50_000L, balanceOf(result, "ACC-1"));
+        assertEquals(0L, result.totals().refund());
+        assertEquals(0L, result.fees().collected());
+    }
+
+    @Test
+    @DisplayName("without refundWindowDays a refund 200 days later is still applied")
+    void appliesOldRefundWhenWindowIsMissing() {
+        SettlementResultDto result = settle(feed(0, 100,
+                accounts(account("A-1", 20_000L)),
+                tx("NW-1", "purchase", "A-1", 10_000L, at("2026-01-01T10:00:00Z"), null),
+                tx("NW-2", "refund", "A-1", 10_000L, at("2026-07-20T10:00:00Z"), "NW-1")));
+
+        assertEquals(List.of("NW-1", "NW-2"), appliedIds(result));
+        assertEquals(List.of(), rejectedIds(result));
+        assertEquals(20_000L, balanceOf(result, "A-1"));
+        assertEquals(10_000L, result.totals().refund());
+    }
+
+    @Test
+    @DisplayName("a window outside 1..365 days makes the feed invalid")
+    void rejectsWindowOutsideTheAllowedRange() {
+        IllegalArgumentException tooSmall = assertThrows(IllegalArgumentException.class,
+                () -> settle(feedWithWindow(0, accounts(account("A-1", 1_000L)))));
+
+        assertTrue(tooSmall.getMessage().contains("refundWindowDays"));
+        assertThrows(IllegalArgumentException.class,
+                () -> settle(feedWithWindow(366, accounts(account("A-1", 1_000L)))));
+    }
+
     // --- helpers -----------------------------------------------------------
 
     private SettlementResultDto settle(FeedInputDto feed) {
@@ -269,6 +358,11 @@ class SettlementServiceTest {
     private static FeedInputDto feed(int feeBps, int feeRounding, List<AccountInputDto> accounts,
                                      List<TxInputDto> txs) {
         return new FeedInputDto(feeBps, feeRounding, null, accounts, txs);
+    }
+
+    private static FeedInputDto feedWithWindow(Integer refundWindowDays, List<AccountInputDto> accounts,
+                                               TxInputDto... txs) {
+        return new FeedInputDto(0, 100, refundWindowDays, accounts, List.of(txs));
     }
 
     private static List<AccountInputDto> accounts(AccountInputDto... accounts) {

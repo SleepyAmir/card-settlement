@@ -22,6 +22,7 @@ import com.settlement.dto.output.SettlementResultDto;
 import com.settlement.dto.output.TotalsOutputDto;
 import com.settlement.entity.Account;
 import com.settlement.entity.RejectionReason;
+import com.settlement.entity.RefundWindow;
 import com.settlement.entity.SettlementTransaction;
 import com.settlement.entity.TransactionType;
 import com.settlement.repository.SettlementLedgerRepository;
@@ -58,7 +59,11 @@ public class SettlementService {
         SettlementLedgerRepository ledger = this.repositoryFactory.create();
         registerAccounts(feed.accounts(), ledger);
         SettlementContext context = new SettlementContext(
-                ledger, this.feeCalculator, feed.feeBps(), feed.feeRounding());
+                ledger,
+                this.feeCalculator,
+                feed.feeBps(),
+                feed.feeRounding(),
+                RefundWindow.ofDays(feed.refundWindowDays()));
 
         List<SettlementTransaction> transactions = parse(feed.txs());
         transactions.sort(PROCESSING_ORDER);

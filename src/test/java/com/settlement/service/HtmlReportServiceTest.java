@@ -119,6 +119,23 @@ class HtmlReportServiceTest {
     }
 
     @Test
+    @DisplayName("an out_of_window row shows the exact Persian label next to its id")
+    void rendersOutOfWindowRejection() throws IOException {
+        SettlementResultDto result = new SettlementResultDto(
+                List.of(new AccountOutputDto("C-1", 1_000L, 1_000L, 0L)),
+                new FeesOutputDto(0L),
+                List.of(new AppliedTxDto("P-1", "purchase", 500L, 0L)),
+                List.of(new RejectedTxDto("R-1", "out_of_window")),
+                new TotalsOutputDto(0L, 500L, 0L));
+
+        String html = render(result);
+
+        assertTrue(html.matches("(?s).*<td class=\"mono\">R-1</td>\\s*<td class=\"reason\">خارج از مهلت</td>.*"));
+        assertHasValue(html, "reason.out_of_window", "1");
+        assertHasValue(html, "rejected.count", "1");
+    }
+
+    @Test
     @DisplayName("Latin digits stay inside data-v while the text uses Persian digits")
     void keepsDataAttributesAscii() {
         assertEquals("۱٬۵۴۵٬۳۰۰", HtmlReportService.persianNumber(1_545_300L));
