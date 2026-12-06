@@ -1,0 +1,17 @@
+{
+  "feeBps": 0,
+  "feeRounding": 100,
+  "accounts": [
+    { "accountId": "ACC-1", "openingBalance": 1000 },
+    { "accountId": "ACC-2", "openingBalance": 500 }
+  ],
+  "txs": [
+    { "txId": "z-9", "type": "purchase", "accountId": "ACC-1", "amount": 50, "at": "2026-02-01T11:59:59Z" },
+    { "txId": "B-1", "type": "purchase", "accountId": "ACC-1", "amount": 300, "at": "2026-02-01T15:30:00+03:30" },
+    { "txId": "E-10", "type": "purchase", "accountId": "ACC-1", "amount": 400, "at": "2026-02-01T12:00:00Z" },
+    { "txId": "E-9", "type": "purchase", "accountId": "ACC-1", "amount": 500, "at": "2026-02-01T07:30:00-04:30" },
+    { "txId": "P-9", "type": "purchase", "accountId": "ACC-1", "amount": 100, "at": "2026-02-01T12:00:00Z" },
+    { "txId": "R-1", "type": "refund", "accountId": "ACC-1", "amount": 100, "originalTxId": "P-9", "at": "2026-02-01T12:00:00Z" },
+    { "txId": "a-1", "type": "purchase", "accountId": "ACC-1", "amount": 600, "at": "2026-02-01T12:00:00Z" }
+  ]
+}
