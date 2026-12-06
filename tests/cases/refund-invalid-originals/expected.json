@@ -1,0 +1,104 @@
+{
+  "accounts": [
+    {
+      "accountId": "RO-1",
+      "openingBalance": 10000,
+      "balance": 12000,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "RO-2",
+      "openingBalance": 10000,
+      "balance": 10000,
+      "feesPaid": 0
+    }
+  ],
+  "fees": {
+    "collected": 0
+  },
+  "applied": [
+    {
+      "txId": "RT-1",
+      "type": "topup",
+      "amount": 5000,
+      "fee": 0
+    },
+    {
+      "txId": "RP-1",
+      "type": "purchase",
+      "amount": 3000,
+      "fee": 0
+    },
+    {
+      "txId": "RR-1",
+      "type": "refund",
+      "amount": 1000,
+      "fee": 0
+    },
+    {
+      "txId": "RP-3",
+      "type": "purchase",
+      "amount": 2000,
+      "fee": 0
+    },
+    {
+      "txId": "RR-9",
+      "type": "refund",
+      "amount": 2000,
+      "fee": 0
+    },
+    {
+      "txId": "RP-4",
+      "type": "purchase",
+      "amount": 1000,
+      "fee": 0
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "RP-2",
+      "reason": "insufficient_funds"
+    },
+    {
+      "txId": "RR-2",
+      "reason": "unknown_original"
+    },
+    {
+      "txId": "RR-3",
+      "reason": "unknown_original"
+    },
+    {
+      "txId": "RR-4",
+      "reason": "unknown_original"
+    },
+    {
+      "txId": "RR-5",
+      "reason": "unknown_original"
+    },
+    {
+      "txId": "RR-6",
+      "reason": "unknown_original"
+    },
+    {
+      "txId": "RR-7",
+      "reason": "unknown_original"
+    },
+    {
+      "txId": "RR-8",
+      "reason": "unknown_original"
+    },
+    {
+      "txId": "RR-10",
+      "reason": "refund_exceeds"
+    },
+    {
+      "txId": "RR-11",
+      "reason": "unknown_original"
+    }
+  ],
+  "totals": {
+    "topup": 5000,
+    "purchase": 6000,
+    "refund": 3000
+  }
+}

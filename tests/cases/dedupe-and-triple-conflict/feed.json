@@ -1,0 +1,22 @@
+{
+  "feeBps": 200,
+  "feeRounding": 100,
+  "accounts": [
+    { "accountId": "D-1", "openingBalance": 100000 },
+    { "accountId": "D-2", "openingBalance": 0 }
+  ],
+  "txs": [
+    { "txId": "T-1", "type": "purchase", "accountId": "D-1", "amount": 10000, "at": "2026-03-01T10:00:00Z" },
+    { "txId": "T-1", "type": "purchase", "accountId": "D-1", "amount": 10000, "at": "2026-03-01T10:05:00Z" },
+    { "txId": "T-1", "type": "purchase", "accountId": "D-1", "amount": 12000, "at": "2026-03-01T10:06:00Z" },
+    { "txId": "T-1", "type": "topup", "accountId": "D-1", "amount": 10000, "at": "2026-03-01T10:07:00Z" },
+    { "txId": "T-2", "type": "purchase", "accountId": "D-9", "amount": 5000, "at": "2026-03-01T11:00:00Z" },
+    { "txId": "T-2", "type": "purchase", "accountId": "D-9", "amount": 5000, "at": "2026-03-01T11:30:00Z" },
+    { "txId": "T-3", "type": "topup", "accountId": "D-2", "amount": 0, "at": "2026-03-01T12:00:00Z" },
+    { "txId": "T-3", "type": "topup", "accountId": "D-2", "amount": 0, "at": "2026-03-01T12:30:00Z" },
+    { "txId": "T-4", "type": "topup", "accountId": "D-2", "amount": 5000, "at": "2026-03-01T13:00:00Z" },
+    { "txId": "T-5", "type": "purchase", "accountId": "D-2", "amount": 5000, "at": "2026-03-01T14:00:00Z" },
+    { "txId": "T-6", "type": "purchase", "accountId": "D-1", "amount": 0, "at": "2026-03-01T15:00:00Z" },
+    { "txId": "T-7", "type": "purchase", "accountId": "D-1", "amount": -100, "at": "2026-03-01T16:00:00Z" }
+  ]
+}

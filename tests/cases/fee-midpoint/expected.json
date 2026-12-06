@@ -1,0 +1,63 @@
+{
+  "accounts": [
+    {
+      "accountId": "F-1",
+      "openingBalance": 2000000,
+      "balance": 593200,
+      "feesPaid": 20800
+    },
+    {
+      "accountId": "F-2",
+      "openingBalance": 0,
+      "balance": 0,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "F-3",
+      "openingBalance": 1000000,
+      "balance": 609200,
+      "feesPaid": 5800
+    }
+  ],
+  "fees": {
+    "collected": 26600
+  },
+  "applied": [
+    {
+      "txId": "FM-1",
+      "type": "purchase",
+      "amount": 150000,
+      "fee": 2300
+    },
+    {
+      "txId": "FM-2",
+      "type": "purchase",
+      "amount": 1236000,
+      "fee": 18500
+    },
+    {
+      "txId": "FM-3",
+      "type": "purchase",
+      "amount": 385000,
+      "fee": 5800
+    },
+    {
+      "txId": "FM-4",
+      "type": "topup",
+      "amount": 1000,
+      "fee": 0
+    },
+    {
+      "txId": "FM-5",
+      "type": "purchase",
+      "amount": 1000,
+      "fee": 0
+    }
+  ],
+  "rejected": [],
+  "totals": {
+    "topup": 1000,
+    "purchase": 1772000,
+    "refund": 0
+  }
+}

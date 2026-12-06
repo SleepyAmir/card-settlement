@@ -1,0 +1,16 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    { "accountId": "F-1", "openingBalance": 2000000 },
+    { "accountId": "F-2", "openingBalance": 0 },
+    { "accountId": "F-3", "openingBalance": 1000000 }
+  ],
+  "txs": [
+    { "txId": "FM-1", "type": "purchase", "accountId": "F-1", "amount": 150000, "at": "2026-01-01T09:00:00Z" },
+    { "txId": "FM-2", "type": "purchase", "accountId": "F-1", "amount": 1236000, "at": "2026-01-01T10:00:00Z" },
+    { "txId": "FM-3", "type": "purchase", "accountId": "F-3", "amount": 385000, "at": "2026-01-01T11:00:00Z" },
+    { "txId": "FM-4", "type": "topup", "accountId": "F-2", "amount": 1000, "at": "2026-01-01T12:00:00Z" },
+    { "txId": "FM-5", "type": "purchase", "accountId": "F-2", "amount": 1000, "at": "2026-01-01T13:00:00Z" }
+  ]
+}
