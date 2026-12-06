@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Optional;
 
 /**
- * The transaction kinds the settlement engine understands in Phase 1.
+ * The transaction kinds the settlement engine understands.
  */
 public enum TransactionType {
 

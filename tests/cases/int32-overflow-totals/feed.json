@@ -1,0 +1,173 @@
+{
+  "feeBps": 1000,
+  "feeRounding": 1,
+  "accounts": [
+    {
+      "accountId": "BIG-1",
+      "openingBalance": 1000000000
+    }
+  ],
+  "txs": [
+    {
+      "txId": "BT-00",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "txId": "BT-01",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T01:00:00Z"
+    },
+    {
+      "txId": "BT-02",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T02:00:00Z"
+    },
+    {
+      "txId": "BT-03",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T03:00:00Z"
+    },
+    {
+      "txId": "BT-04",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T04:00:00Z"
+    },
+    {
+      "txId": "BT-05",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T05:00:00Z"
+    },
+    {
+      "txId": "BT-06",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T06:00:00Z"
+    },
+    {
+      "txId": "BT-07",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T07:00:00Z"
+    },
+    {
+      "txId": "BT-08",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T08:00:00Z"
+    },
+    {
+      "txId": "BT-09",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "txId": "BT-10",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T10:00:00Z"
+    },
+    {
+      "txId": "BT-11",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T11:00:00Z"
+    },
+    {
+      "txId": "BT-12",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T12:00:00Z"
+    },
+    {
+      "txId": "BT-13",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T13:00:00Z"
+    },
+    {
+      "txId": "BT-14",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T14:00:00Z"
+    },
+    {
+      "txId": "BT-15",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T15:00:00Z"
+    },
+    {
+      "txId": "BT-16",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T16:00:00Z"
+    },
+    {
+      "txId": "BT-17",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T17:00:00Z"
+    },
+    {
+      "txId": "BT-18",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T18:00:00Z"
+    },
+    {
+      "txId": "BT-19",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T19:00:00Z"
+    },
+    {
+      "txId": "BT-20",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T20:00:00Z"
+    },
+    {
+      "txId": "BT-21",
+      "type": "topup",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-01T21:00:00Z"
+    },
+    {
+      "txId": "BP-1",
+      "type": "purchase",
+      "accountId": "BIG-1",
+      "amount": 100000000,
+      "at": "2026-12-02T00:00:00Z"
+    }
+  ]
+}

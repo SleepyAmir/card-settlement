@@ -1,0 +1,47 @@
+{
+  "feeBps": 99,
+  "feeRounding": 1,
+  "accounts": [
+    {
+      "accountId": "FR-1",
+      "openingBalance": 100000
+    }
+  ],
+  "txs": [
+    {
+      "txId": "FR-A",
+      "type": "purchase",
+      "accountId": "FR-1",
+      "amount": 10051,
+      "at": "2026-10-01T09:00:00Z"
+    },
+    {
+      "txId": "FR-B",
+      "type": "purchase",
+      "accountId": "FR-1",
+      "amount": 12345,
+      "at": "2026-10-01T09:01:00Z"
+    },
+    {
+      "txId": "FR-C",
+      "type": "purchase",
+      "accountId": "FR-1",
+      "amount": 5050,
+      "at": "2026-10-01T09:02:00Z"
+    },
+    {
+      "txId": "FR-D",
+      "type": "purchase",
+      "accountId": "FR-1",
+      "amount": 10101,
+      "at": "2026-10-01T09:03:00Z"
+    },
+    {
+      "txId": "FR-E",
+      "type": "purchase",
+      "accountId": "FR-1",
+      "amount": 5,
+      "at": "2026-10-01T09:04:00Z"
+    }
+  ]
+}

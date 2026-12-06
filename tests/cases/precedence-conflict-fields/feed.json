@@ -1,0 +1,92 @@
+{
+  "feeBps": 0,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "a-acc",
+      "openingBalance": 100
+    },
+    {
+      "accountId": "B-acc",
+      "openingBalance": 1000
+    }
+  ],
+  "txs": [
+    {
+      "txId": "M-2",
+      "type": "purchase",
+      "accountId": "a-acc",
+      "amount": 80,
+      "at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "txId": "M-1",
+      "type": "purchase",
+      "accountId": "a-acc",
+      "amount": 80,
+      "at": "2026-11-01T13:30:00+03:30"
+    },
+    {
+      "txId": "G-1",
+      "type": "purchase",
+      "accountId": "NOPE",
+      "amount": 0,
+      "at": "2026-11-01T11:00:00Z"
+    },
+    {
+      "txId": "G-2",
+      "type": "purchase",
+      "accountId": "B-acc",
+      "amount": 500,
+      "at": "2026-11-01T11:01:00Z"
+    },
+    {
+      "txId": "G-3",
+      "type": "refund",
+      "accountId": "B-acc",
+      "amount": 0,
+      "originalTxId": "G-2",
+      "at": "2026-11-01T11:02:00Z"
+    },
+    {
+      "txId": "G-4",
+      "type": "refund",
+      "accountId": "B-acc",
+      "amount": -5,
+      "originalTxId": "G-2",
+      "at": "2026-11-01T11:03:00Z"
+    },
+    {
+      "txId": "G-5",
+      "type": "refund",
+      "accountId": "B-acc",
+      "amount": 100,
+      "originalTxId": "G-2",
+      "at": "2026-11-01T11:04:00Z"
+    },
+    {
+      "txId": "G-5",
+      "type": "refund",
+      "accountId": "B-acc",
+      "amount": 100,
+      "originalTxId": "M-1",
+      "at": "2026-11-01T11:05:00Z"
+    },
+    {
+      "txId": "G-5",
+      "type": "refund",
+      "accountId": "a-acc",
+      "amount": 100,
+      "originalTxId": "G-2",
+      "at": "2026-11-01T11:06:00Z"
+    },
+    {
+      "txId": "G-5",
+      "type": "refund",
+      "accountId": "B-acc",
+      "amount": 100,
+      "originalTxId": "G-2",
+      "at": "2026-11-01T18:00:00Z"
+    }
+  ]
+}

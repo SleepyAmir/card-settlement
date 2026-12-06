@@ -9,7 +9,7 @@
 
 ## Spring Boot 4.2.0 & Architecture Rules
 - Strictly CLI mode (`spring.main.web-application-type=none`). NEVER add `spring-boot-starter-web`, Tomcat, JPA, or databases.
-- Spring Boot 4.2.0 uses Jackson 3 (`tools.jackson.databind.*`, e.g., `tools.jackson.databind.ObjectMapper` or `tools.jackson.databind.json.JsonMapper`). Do NOT import `com.fasterxml.jackson.*` unless explicitly present on classpath; inject the Spring-managed `ObjectMapper` / `JsonMapper` bean.
+- Spring Boot 4.2.0 uses Jackson 3 (`tools.jackson.databind.*`, e.g., `tools.jackson.databind.ObjectMapper` or `tools.jackson.databind.json.JsonMapper`). Do NOT import `com.fasterxml.jackson.*` unless explicitly present on classpath; inject the Spring-managed `ObjectMapper` / `JsonMapper` bean. Exception: Jackson 3 keeps its annotations under `com.fasterxml.jackson.annotation.*` (e.g. `@JsonIgnoreProperties`), so that package is correct and expected.
 - Use clean SOLID layered architecture under `com.settlement`:
     - `controller`: CLI entry point (`CommandLineRunner`)
     - `dto.input` & `dto.output`: Java `record`s strictly matching JSON contracts

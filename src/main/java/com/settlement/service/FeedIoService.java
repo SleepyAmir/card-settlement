@@ -53,7 +53,7 @@ public class FeedIoService {
                 Files.createDirectories(parent);
             }
             String json = this.jsonMapper.writerWithDefaultPrettyPrinter().writeValueAsString(result);
-            Files.writeString(resultPath, json + System.lineSeparator(), StandardCharsets.UTF_8);
+            Files.writeString(resultPath, json + "\n", StandardCharsets.UTF_8);
         } catch (IOException exception) {
             throw new UncheckedIOException("Cannot write the result file: " + resultPath, exception);
         }

@@ -1,0 +1,74 @@
+{
+  "accounts": [
+    {
+      "accountId": "B-acc",
+      "openingBalance": 1000,
+      "balance": 600,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "a-acc",
+      "openingBalance": 100,
+      "balance": 20,
+      "feesPaid": 0
+    }
+  ],
+  "fees": {
+    "collected": 0
+  },
+  "applied": [
+    {
+      "txId": "M-1",
+      "type": "purchase",
+      "amount": 80,
+      "fee": 0
+    },
+    {
+      "txId": "G-2",
+      "type": "purchase",
+      "amount": 500,
+      "fee": 0
+    },
+    {
+      "txId": "G-5",
+      "type": "refund",
+      "amount": 100,
+      "fee": 0
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "M-2",
+      "reason": "insufficient_funds"
+    },
+    {
+      "txId": "G-1",
+      "reason": "unknown_account"
+    },
+    {
+      "txId": "G-3",
+      "reason": "invalid_amount"
+    },
+    {
+      "txId": "G-4",
+      "reason": "invalid_amount"
+    },
+    {
+      "txId": "G-5",
+      "reason": "conflict"
+    },
+    {
+      "txId": "G-5",
+      "reason": "conflict"
+    },
+    {
+      "txId": "G-5",
+      "reason": "duplicate"
+    }
+  ],
+  "totals": {
+    "topup": 0,
+    "purchase": 580,
+    "refund": 100
+  }
+}

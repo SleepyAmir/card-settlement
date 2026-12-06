@@ -1,0 +1,51 @@
+{
+  "accounts": [
+    {
+      "accountId": "FR-1",
+      "openingBalance": 100000,
+      "balance": 62076,
+      "feesPaid": 372
+    }
+  ],
+  "fees": {
+    "collected": 372
+  },
+  "applied": [
+    {
+      "txId": "FR-A",
+      "type": "purchase",
+      "amount": 10051,
+      "fee": 100
+    },
+    {
+      "txId": "FR-B",
+      "type": "purchase",
+      "amount": 12345,
+      "fee": 122
+    },
+    {
+      "txId": "FR-C",
+      "type": "purchase",
+      "amount": 5050,
+      "fee": 50
+    },
+    {
+      "txId": "FR-D",
+      "type": "purchase",
+      "amount": 10101,
+      "fee": 100
+    },
+    {
+      "txId": "FR-E",
+      "type": "purchase",
+      "amount": 5,
+      "fee": 0
+    }
+  ],
+  "rejected": [],
+  "totals": {
+    "topup": 0,
+    "purchase": 37552,
+    "refund": 0
+  }
+}

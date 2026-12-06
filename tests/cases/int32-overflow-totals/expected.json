@@ -1,0 +1,159 @@
+{
+  "accounts": [
+    {
+      "accountId": "BIG-1",
+      "openingBalance": 1000000000,
+      "balance": 3090000000,
+      "feesPaid": 10000000
+    }
+  ],
+  "fees": {
+    "collected": 10000000
+  },
+  "applied": [
+    {
+      "txId": "BT-00",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-01",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-02",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-03",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-04",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-05",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-06",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-07",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-08",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-09",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-10",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-11",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-12",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-13",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-14",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-15",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-16",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-17",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-18",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-19",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-20",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BT-21",
+      "type": "topup",
+      "amount": 100000000,
+      "fee": 0
+    },
+    {
+      "txId": "BP-1",
+      "type": "purchase",
+      "amount": 100000000,
+      "fee": 10000000
+    }
+  ],
+  "rejected": [],
+  "totals": {
+    "topup": 2200000000,
+    "purchase": 100000000,
+    "refund": 0
+  }
+}

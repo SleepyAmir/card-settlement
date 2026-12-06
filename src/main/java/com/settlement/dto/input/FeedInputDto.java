@@ -9,8 +9,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 /**
  * The whole input feed.
  *
- * <p>{@code refundWindowDays} belongs to Phase 2 and is read but not enforced yet;
- * unknown fields are ignored so a feed written for a later phase still loads.</p>
+ * <p>{@code refundWindowDays} is optional: when present it is enforced as the refund window,
+ * and when {@code null} refunds are not limited by age. Unknown fields are ignored so a feed
+ * with extra keys still loads.</p>
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record FeedInputDto(
